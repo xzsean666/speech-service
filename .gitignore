@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+models/
+.models/
+bench_artifacts/
+*.wav
+*.mp3
+*.opus
+*.m4a
+*.webm
+*.log
+.DS_Store

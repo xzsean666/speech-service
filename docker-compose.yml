@@ -1,0 +1,23 @@
+services:
+  speech-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: speech-service:latest
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MODELS_DIR: /app/models
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+    cpus: "4.0"
+    mem_limit: 2500m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
